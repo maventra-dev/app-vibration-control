@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>App Vibration Control</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <div class="topbar">
+        <span class="badge" data-i18n="badge">KERNELSU · APPOPS VIBRATE</span>
+        <button id="langBtn" class="lang-btn" type="button">TR / EN</button>
+      </div>
+      <h1 data-i18n="title">Vibration Control</h1>
+      <p data-i18n="subtitle">Choose which apps cannot trigger vibration.</p>
+    </header>
+
+    <aside data-i18n="notice">Checked apps have <strong>all vibrations</strong> (including notifications and in-app haptics) blocked via Android AppOps. Sound is untouched. Zero background daemon or battery usage.</aside>
+
+    <p id="message" role="status">…</p>
+
+    <div class="toolbar">
+      <button id="apply" type="button" data-i18n="reapply">Re-apply Rules</button>
+      <button id="refresh" type="button" data-i18n="refresh">Refresh</button>
+    </div>
+
+    <section class="card hardware">
+      <label class="app">
+        <div>
+          <strong data-i18n="hwTitle">Lockscreen & Hardware Haptics</strong>
+          <small data-i18n="hwSub">Checked = vibration enabled · Unchecked = muted (0).</small>
+        </div>
+        <input id="hardware" type="checkbox">
+      </label>
+      <ul>
+        <li data-i18n="hwPin">Controls <code>hardware_haptic_feedback_intensity</code> (PIN pad, fingerprint & hardware feedback on supported ROMs).</li>
+        <li data-i18n="hwKeep">Calls, alarms, and notification settings are separate categories and remain unchanged.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <label class="app" style="padding-top:0;margin-bottom:8px">
+        <div>
+          <strong data-i18n="sysTitle">Show System Apps</strong>
+          <small data-i18n="sysSub">Include preinstalled apps (core OS packages stay protected).</small>
+        </div>
+        <input id="sysToggle" type="checkbox">
+      </label>
+      <input id="search" type="search" placeholder="Search app name or package…">
+      <div id="apps"></div>
+    </section>
+
+    <details>
+      <summary data-i18n="backupTitle">ROM Migration · Backup & Restore</summary>
+      <p data-i18n="backupDesc">Export your blocked list as JSON, copy it off-device, and paste + Import after flashing a new ROM. Uninstalled apps are skipped safely.</p>
+      <textarea id="backup" rows="7" spellcheck="false" placeholder="{ &quot;version&quot;: 2, ... }"></textarea>
+      <div class="toolbar">
+        <button id="export" type="button" data-i18n="exportBtn">Export</button>
+        <button id="copy" type="button" data-i18n="copyBtn">Copy Text</button>
+        <button id="import" type="button" data-i18n="importBtn">Import</button>
+      </div>
+    </details>
+
+    <details>
+      <summary data-i18n="restoreTitle">Remove All Blocks & Uninstall Note</summary>
+      <p data-i18n="restoreDesc">Simply disabling a KernelSU module does not revert Android AppOps permissions on its own: use the button below before disabling, or uninstall the module normally to auto-restore.</p>
+      <button id="restore" class="danger" type="button" data-i18n="restoreBtn">Restore All Permissions</button>
+    </details>
+
+    <footer data-i18n="footer">v1.2.0 · Offline · Zero background battery drain</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

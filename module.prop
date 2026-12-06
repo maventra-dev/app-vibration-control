@@ -1,0 +1,7 @@
+id=app_vibration_control
+name=App Vibration Control
+version=v1.2.0
+versionCode=120
+author=maventra-dev
+description=Per-app vibration blocker via Android AppOps (VIBRATE) + lockscreen hardware haptics toggle with backup/restore. Zero background daemon, zero battery drain. Bilingual WebUI (EN/TR).
+updateJson=https://raw.githubusercontent.com/maventra-dev/app-vibration-control/main/update.json
